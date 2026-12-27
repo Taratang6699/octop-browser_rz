@@ -1,4 +1,4 @@
----
+﻿---
 name: octop-browser
 description: AI browser automation via CDP. Use when you need to control a browser, navigate pages, click elements, fill forms, extract content, or take screenshots.
 allowed-tools: Bash
@@ -13,15 +13,15 @@ shares one persistent session.
 
 ## Core Rules
 
-1. **Always run `dom-tree` before `click`** — refs expire on navigation.
+1. **Always run `dom-tree` before `click`** 鈥?refs expire on navigation.
 2. **Default to `--level interactive`** (~200-500 tokens) to get clickable/typeable elements.
 3. **Use `--level minimal`** (~50 tokens) only to confirm page state or URL.
 4. **Use `--level full`** (~1000-3000 tokens) only when reading page content.
 5. **Use `--level structured`** when you need JSON for programmatic processing.
-6. **Never hardcode coordinates** — always pass `--ref` from `dom-tree`.
+6. **Never hardcode coordinates** 鈥?always pass `--ref` from `dom-tree`.
 7. **Use named profiles** to persist login state across runs: `--profile work`, `--profile github`.
 8. **On CDP error**: run `dom-tree --level minimal` to check state, then retry.
-9. **Tear down with `close-session --profile <name>`** when finished — Chrome itself keeps running so you can reattach later.
+9. **Tear down with `close-session --profile <name>`** when finished 鈥?Chrome itself keeps running so you can reattach later.
 
 ## Standard Workflow
 
@@ -35,7 +35,7 @@ octop-browser dom-tree --profile default
 #   [ref=inp_1] input[text] placeholder="Search"
 #   [ref=btn_2] button "Search"
 
-# 3. Act using refs — never coordinates
+# 3. Act using refs 鈥?never coordinates
 octop-browser click --ref inp_1 --profile default
 octop-browser type "hello" --profile default
 octop-browser click --ref btn_2 --profile default
@@ -53,23 +53,23 @@ default.
 | Command | Required args | Common options |
 |---|---|---|
 | `navigate <url>` | url | `--profile`, `--json` |
-| `dom-tree` | — | `--level {minimal,interactive,full,structured}` |
-| `screenshot` | — | `--full-page`, `--element-ref REF`, `--path PATH` |
+| `dom-tree` | 鈥?| `--level {minimal,interactive,full,structured}` |
+| `screenshot` | 鈥?| `--full-page`, `--element-ref REF`, `--path PATH` |
 | `click` | one of `--ref REF` / `--selector CSS` / `--xy X Y` | |
 | `type <text>` | text | `--ref REF` (click before typing) |
-| `scroll` | — | `--direction {up,down,left,right}`, `--amount N` |
+| `scroll` | 鈥?| `--direction {up,down,left,right}`, `--amount N` |
 | `hover <ref>` | ref | |
 | `eval-js <expression>` | expression | |
-| `go-back` / `go-forward` / `reload` | — | |
-| `list-tabs` | — | |
-| `new-tab` | — | `--url URL` |
+| `go-back` / `go-forward` / `reload` | 鈥?| |
+| `list-tabs` | 鈥?| |
+| `new-tab` | 鈥?| `--url URL` |
 | `switch-tab <tab_id>` | tab_id | |
-| `close-tab` | — | `--tab-id ID` |
-| `close-session` | — | (only `--profile`) |
+| `close-tab` | 鈥?| `--tab-id ID` |
+| `close-session` | 鈥?| (only `--profile`) |
 
 All action commands accept `--profile`, `--json`, and one of
 `--auto` / `--headed` / `--headless` (the launch-mode flag is only honoured
-on the *first* call per profile — Chrome is reused after that).
+on the *first* call per profile 鈥?Chrome is reused after that).
 
 ## Screenshots
 
@@ -79,10 +79,10 @@ With `--json`, the response also includes `metadata` carrying
 
 - Default path: `BROWSER_USE_SCREENSHOTS_DIR/octop-<timestamp>.png`
   (default `~/.octop-browser/screenshots/`)
-- `--full-page` — capture the entire scrollable page in one call
-- `--element-ref btn_2` — crop to a specific element (mutually exclusive
+- `--full-page` 鈥?capture the entire scrollable page in one call
+- `--element-ref btn_2` 鈥?crop to a specific element (mutually exclusive
   with `--full-page`; element wins)
-- `--path /tmp/latest.png` — pin the file path; every call overwrites it
+- `--path /tmp/latest.png` 鈥?pin the file path; every call overwrites it
 
 ## Configuration (environment variables)
 
@@ -95,12 +95,12 @@ All knobs are env-driven; no code changes between dev / CI / prod.
 | `BROWSER_USE_SCREENSHOTS_DIR` | `~/.octop-browser/screenshots` | Default screenshot output directory |
 | `BROWSER_USE_CHROME_BIN` | auto-detect | Path to Chrome (also auto-detects Playwright's bundled Chromium) |
 | `BROWSER_USE_CDP_HOST` | `localhost` | Remote/Docker Chrome host |
-| `BROWSER_USE_CDP_WS_URL` | — | Bypass launcher; connect directly to a WS URL |
+| `BROWSER_USE_CDP_WS_URL` | 鈥?| Bypass launcher; connect directly to a WS URL |
 
 ## Login State Reuse
 
 Profile data lives in `~/.octop-browser/profiles/<name>/`. Reusing the same
-profile name in future sessions reuses Chrome cookies — no re-authentication
+profile name in future sessions reuses Chrome cookies 鈥?no re-authentication
 needed.
 
 ```bash
@@ -130,9 +130,11 @@ pip install octop-browser
 If you'd rather embed octop-browser in a Python script instead of shelling
 out, the same actions are available as `from octop_browser import browser_tool`
 returning a `ToolResult`. The CLI is the recommended path for skill / agent
-use — it's stateless from the caller's perspective and round-trips through
+use 鈥?it's stateless from the caller's perspective and round-trips through
 the shell cleanly.
 
 ## Repository
 
 https://github.com/TencentCloud/octop-browser
+
+

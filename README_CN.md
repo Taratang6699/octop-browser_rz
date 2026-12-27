@@ -1,9 +1,9 @@
-<p align="center">
-  <img src="assets/images/banner.jpeg" alt="Octop Browser Banner" width="600" />
+﻿<p align="center">
+  <img src="assets/images/banner.jpeg" alt="融智浏览器 Banner" width="600" />
 </p>
 
 <p align="center">
-  <strong>面向 Agent 的轻量浏览器自动化 —— 直连 CDP，去掉 Playwright，定位更准、更稳。</strong>
+  <strong>闈㈠悜 Agent 鐨勮交閲忔祻瑙堝櫒鑷姩鍖?鈥斺€?鐩磋繛 CDP锛屽幓鎺?Playwright锛屽畾浣嶆洿鍑嗐€佹洿绋炽€?/strong>
 </p>
 
 <p align="center">
@@ -11,148 +11,148 @@
   <a href="https://github.com/TencentCloud/octop-browser/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
   <a href="https://pypi.org/project/octop-browser/"><img src="https://img.shields.io/pypi/v/octop-browser" alt="PyPI" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
-  <a href="https://github.com/TencentCloud/octop-browser"><img alt="GitHub stars" src="https://img.shields.io/github/stars/TencentCloud/octop-browser?style=social" /></a>
+  <a href="https://github.com/TencentCloud/octop-browser"><img alt="GitHub stars" src="https://img.shields.io/github/stars/融智/octop-browser?style=social" /></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>中文</b>
+  <a href="README.md">English</a> 路 <b>涓枃</b>
 </p>
 
 <p align="center">
-  <a href="#-概述">概述</a> ·
-  <a href="#-亮点">亮点</a> ·
-  <a href="#-核心技术">核心技术</a> ·
-  <a href="#-功能特性">功能特性</a> ·
-  <a href="#-快速开始">快速开始</a> ·
-  <a href="#-目录">目录</a>
+  <a href="#-姒傝堪">姒傝堪</a> 路
+  <a href="#-浜偣">浜偣</a> 路
+  <a href="#-鏍稿績鎶€鏈?>鏍稿績鎶€鏈?/a> 路
+  <a href="#-鍔熻兘鐗规€?>鍔熻兘鐗规€?/a> 路
+  <a href="#-蹇€熷紑濮?>蹇€熷紑濮?/a> 路
+  <a href="#-鐩綍">鐩綍</a>
 </p>
 
 ---
 
-## 📌 概述
+## 馃搶 姒傝堪
 
-**Octop Browser** 是一个轻量的 browser-use 场景工具，目标是让 Agent 使用浏览器**更准确、更可靠**。与典型方案在 Playwright 之上再包一层不同，它直接启动一个真实的 Chromium，并通过 **Chrome DevTools Protocol（CDP）直连**——去掉中间层之后，元素定位基于实时 DOM 的稳定 ref，提升准确度。
+**融智浏览器** 鏄竴涓交閲忕殑 browser-use 鍦烘櫙宸ュ叿锛岀洰鏍囨槸璁?Agent 浣跨敤娴忚鍣?*鏇村噯纭€佹洿鍙潬**銆備笌鍏稿瀷鏂规鍦?Playwright 涔嬩笂鍐嶅寘涓€灞備笉鍚岋紝瀹冪洿鎺ュ惎鍔ㄤ竴涓湡瀹炵殑 Chromium锛屽苟閫氳繃 **Chrome DevTools Protocol锛圕DP锛夌洿杩?*鈥斺€斿幓鎺変腑闂村眰涔嬪悗锛屽厓绱犲畾浣嶅熀浜庡疄鏃?DOM 鐨勭ǔ瀹?ref锛屾彁鍗囧噯纭害銆?
 
-在实现上，它启动一个带 `--remote-debugging-port` 的 Chromium 进程，并自行与 CDP 通信。由于元素 ref 直接来自实时页面，Agent 操作的是*真实*节点，且这些 ref 在回流与重渲染后依然有效——因此动作准确度更高、token 占用更低；配合持久化 profile，登录态也不会在任务中途失效。
+鍦ㄥ疄鐜颁笂锛屽畠鍚姩涓€涓甫 `--remote-debugging-port` 鐨?Chromium 杩涚▼锛屽苟鑷涓?CDP 閫氫俊銆傜敱浜庡厓绱?ref 鐩存帴鏉ヨ嚜瀹炴椂椤甸潰锛孉gent 鎿嶄綔鐨勬槸*鐪熷疄*鑺傜偣锛屼笖杩欎簺 ref 鍦ㄥ洖娴佷笌閲嶆覆鏌撳悗渚濈劧鏈夋晥鈥斺€斿洜姝ゅ姩浣滃噯纭害鏇撮珮銆乼oken 鍗犵敤鏇翠綆锛涢厤鍚堟寔涔呭寲 profile锛岀櫥褰曟€佷篃涓嶄細鍦ㄤ换鍔′腑閫斿け鏁堛€?
 
-> Octop Browser 的设计目标：给 Agent 一个可以放心操作的浏览器——点击准确、token 占用低、登录态可保持——以一组小而规整的工具，外加一个对等的 CLI。
+> 融智浏览器 鐨勮璁＄洰鏍囷細缁?Agent 涓€涓彲浠ユ斁蹇冩搷浣滅殑娴忚鍣ㄢ€斺€旂偣鍑诲噯纭€乼oken 鍗犵敤浣庛€佺櫥褰曟€佸彲淇濇寔鈥斺€斾互涓€缁勫皬鑰岃鏁寸殑宸ュ叿锛屽鍔犱竴涓绛夌殑 CLI銆?
 
-*说明：* `install-browser` 命令为了下载 Chromium 二进制，**可能**一次性引导 Playwright 来取浏览器；但 Playwright **不是**运行时依赖——Agent 始终通过 CDP 驱动浏览器。
+*璇存槑锛? `install-browser` 鍛戒护涓轰簡涓嬭浇 Chromium 浜岃繘鍒讹紝**鍙兘**涓€娆℃€у紩瀵?Playwright 鏉ュ彇娴忚鍣紱浣?Playwright **涓嶆槸**杩愯鏃朵緷璧栤€斺€擜gent 濮嬬粓閫氳繃 CDP 椹卞姩娴忚鍣ㄣ€?
 
-## ✨ 亮点
+## 鉁?浜偣
 
-| | 特性 | 说明 |
+| | 鐗规€?| 璇存槑 |
 |---|------|------|
-| ⚡ | **直连 CDP** | 直接通过 CDP 连接 Chrome，没有 Playwright / 中间层 |
-| 🎯 | **基于 ref 的定位** | 稳定的元素 ref 在布局回流后依然有效，点击精准命中 |
-| 🪶 | **轻量 DOM** | 省 token 的多级 DOM，保持提示词精简 |
-| 🔐 | **登录态持久化** | 基于 profile 的登录在会话间保持，无需反复登录 |
-| 🛠️ | **Agent 工具** | 一组无状态的 `browser_tool`，约 20 个动作 |
-| 💻 | **CLI** | 每个动作都是一条一等命令 |
-| 🎬 | **录制与回放** | 录制一段操作流程，再按"技能引导的智能体执行"回放 |
-| 🤖 | **MCP 服务** | 把浏览器暴露给任意支持 MCP 的 Agent |
+| 鈿?| **鐩磋繛 CDP** | 鐩存帴閫氳繃 CDP 杩炴帴 Chrome锛屾病鏈?Playwright / 涓棿灞?|
+| 馃幆 | **鍩轰簬 ref 鐨勫畾浣?* | 绋冲畾鐨勫厓绱?ref 鍦ㄥ竷灞€鍥炴祦鍚庝緷鐒舵湁鏁堬紝鐐瑰嚮绮惧噯鍛戒腑 |
+| 馃 | **杞婚噺 DOM** | 鐪?token 鐨勫绾?DOM锛屼繚鎸佹彁绀鸿瘝绮剧畝 |
+| 馃攼 | **鐧诲綍鎬佹寔涔呭寲** | 鍩轰簬 profile 鐨勭櫥褰曞湪浼氳瘽闂翠繚鎸侊紝鏃犻渶鍙嶅鐧诲綍 |
+| 馃洜锔?| **Agent 宸ュ叿** | 涓€缁勬棤鐘舵€佺殑 `browser_tool`锛岀害 20 涓姩浣?|
+| 馃捇 | **CLI** | 姣忎釜鍔ㄤ綔閮芥槸涓€鏉′竴绛夊懡浠?|
+| 馃幀 | **褰曞埗涓庡洖鏀?* | 褰曞埗涓€娈垫搷浣滄祦绋嬶紝鍐嶆寜"鎶€鑳藉紩瀵肩殑鏅鸿兘浣撴墽琛?鍥炴斁 |
+| 馃 | **MCP 鏈嶅姟** | 鎶婃祻瑙堝櫒鏆撮湶缁欎换鎰忔敮鎸?MCP 鐨?Agent |
 
-## 🧠 核心技术
+## 馃 鏍稿績鎶€鏈?
 
-| 层级 | 技术 |
+| 灞傜骇 | 鎶€鏈?|
 |------|------|
-| **语言** | Python 3.11+ |
-| **传输** | 基于 `websockets` 的 CDP（自研异步客户端） |
-| **启动** | `subprocess` 启动带 `--remote-debugging-port` 的 Chromium |
-| **DOM** | 多级构建器 + 稳定 `ref` 体系 |
-| **工具** | 无状态的 `browser_tool` 动作集 |
-| **录制** | 注入式 JS 录制 + 语义归并 + 技能生成 |
-| **接口** | CLI + MCP 服务 |
-| **构建 / 质量** | hatchling · ruff · mypy · pytest |
+| **璇█** | Python 3.11+ |
+| **浼犺緭** | 鍩轰簬 `websockets` 鐨?CDP锛堣嚜鐮斿紓姝ュ鎴风锛?|
+| **鍚姩** | `subprocess` 鍚姩甯?`--remote-debugging-port` 鐨?Chromium |
+| **DOM** | 澶氱骇鏋勫缓鍣?+ 绋冲畾 `ref` 浣撶郴 |
+| **宸ュ叿** | 鏃犵姸鎬佺殑 `browser_tool` 鍔ㄤ綔闆?|
+| **褰曞埗** | 娉ㄥ叆寮?JS 褰曞埗 + 璇箟褰掑苟 + 鎶€鑳界敓鎴?|
+| **鎺ュ彛** | CLI + MCP 鏈嶅姟 |
+| **鏋勫缓 / 璐ㄩ噺** | hatchling 路 ruff 路 mypy 路 pytest |
 
-## 🤔 功能特性
+## 馃 鍔熻兘鐗规€?
 
-### 浏览器工具
+### 娴忚鍣ㄥ伐鍏?
 
-`browser_tool(action=...)` 提供以下动作：
+`browser_tool(action=...)` 鎻愪緵浠ヤ笅鍔ㄤ綔锛?
 
-| 动作 | 说明 | 动作 | 说明 |
+| 鍔ㄤ綔 | 璇存槑 | 鍔ㄤ綔 | 璇存槑 |
 |------|------|------|------|
-| `navigate` | 当前标签页跳转 | `select` | 选择一个 `<select>` 选项 |
-| `dom_tree` | 输出多级 DOM | `scroll` | 滚动视口 |
-| `screenshot` | 截图 | `hover` | 悬停元素 |
-| `click` | 按 ref 点击 | `eval_js` | 执行 JavaScript |
-| `type` | 按 ref 输入文本 | `go_back` / `go_forward` | 历史导航 |
-| `fill` | 按 ref 填表 | `reload` | 刷新页面 |
-| `press` | 按下按键 | `new_tab` / `close_tab` | 标签页控制 |
-| `wait` | 等待条件满足 | `switch_tab` / `list_tabs` | 标签页管理 |
-| | | `close_session` | 关闭 CDP 连接（传 `kill=True` 可同时结束 Chrome） |
+| `navigate` | 褰撳墠鏍囩椤佃烦杞?| `select` | 閫夋嫨涓€涓?`<select>` 閫夐」 |
+| `dom_tree` | 杈撳嚭澶氱骇 DOM | `scroll` | 婊氬姩瑙嗗彛 |
+| `screenshot` | 鎴浘 | `hover` | 鎮仠鍏冪礌 |
+| `click` | 鎸?ref 鐐瑰嚮 | `eval_js` | 鎵ц JavaScript |
+| `type` | 鎸?ref 杈撳叆鏂囨湰 | `go_back` / `go_forward` | 鍘嗗彶瀵艰埅 |
+| `fill` | 鎸?ref 濉〃 | `reload` | 鍒锋柊椤甸潰 |
+| `press` | 鎸変笅鎸夐敭 | `new_tab` / `close_tab` | 鏍囩椤垫帶鍒?|
+| `wait` | 绛夊緟鏉′欢婊¤冻 | `switch_tab` / `list_tabs` | 鏍囩椤电鐞?|
+| | | `close_session` | 鍏抽棴 CDP 杩炴帴锛堜紶 `kill=True` 鍙悓鏃剁粨鏉?Chrome锛?|
 
-### CDP 会话
-- `BrowserSession.create(profile=...)` 打开一个持久化的 Chromium 会话。
-- 无状态辅助：`browser_tool(action="navigate", url=..., profile="work")`。
-- 设置 `BROWSER_USE_IDLE_TIMEOUT_MINUTES` 后，本地 Chrome profile 在没有真实
-  CDP 操作达到指定分钟数时自动退出；默认 `0` 表示禁用。
-- `await session.close(kill=True)` 或
-  `browser_tool(action="close_session", profile="work", kill=True)` 可立即结束
-  本地 Chrome 进程；磁盘 profile 和登录状态会保留。
+### CDP 浼氳瘽
+- `BrowserSession.create(profile=...)` 鎵撳紑涓€涓寔涔呭寲鐨?Chromium 浼氳瘽銆?
+- 鏃犵姸鎬佽緟鍔╋細`browser_tool(action="navigate", url=..., profile="work")`銆?
+- 璁剧疆 `BROWSER_USE_IDLE_TIMEOUT_MINUTES` 鍚庯紝鏈湴 Chrome profile 鍦ㄦ病鏈夌湡瀹?
+  CDP 鎿嶄綔杈惧埌鎸囧畾鍒嗛挓鏁版椂鑷姩閫€鍑猴紱榛樿 `0` 琛ㄧず绂佺敤銆?
+- `await session.close(kill=True)` 鎴?
+  `browser_tool(action="close_session", profile="work", kill=True)` 鍙珛鍗崇粨鏉?
+  鏈湴 Chrome 杩涚▼锛涚鐩?profile 鍜岀櫥褰曠姸鎬佷細淇濈暀銆?
 
 ### CLI
-每个工具同时是一条 CLI 命令：
+姣忎釜宸ュ叿鍚屾椂鏄竴鏉?CLI 鍛戒护锛?
 
 ```bash
-octop-browser install-browser     # 下载 Chromium 二进制（一次性）
+octop-browser install-browser     # 涓嬭浇 Chromium 浜岃繘鍒讹紙涓€娆℃€э級
 octop-browser navigate "https://example.com" --profile work
 octop-browser dom-tree --profile work
 octop-browser click --ref inp_1 --profile work
 octop-browser type "octop" --ref inp_1 --profile work
 octop-browser screenshot --profile work
-octop-browser close-session --kill --profile work   # 同时结束 Chrome 进程
-# 会话：open / close-session / new-tab / switch-tab / close-tab / list-tabs
+octop-browser close-session --kill --profile work   # 鍚屾椂缁撴潫 Chrome 杩涚▼
+# 浼氳瘽锛歰pen / close-session / new-tab / switch-tab / close-tab / list-tabs
 ```
 
-### 录制与回放
-Octop Browser 可以**录制**真实浏览过程并**回放**：
+### 褰曞埗涓庡洖鏀?
+融智浏览器 鍙互**褰曞埗**鐪熷疄娴忚杩囩▼骞?*鍥炴斁**锛?
 
-1. `octop-browser record daemon-start` —— 启动常驻录制守护进程。
-2. `octop-browser record start` —— 开始录制当前标签页。
-3. 正常浏览。一小段注入脚本会捕获点击、输入、跳转与提交，并对敏感字段做脱敏。
-4. `octop-browser record stop` —— 停止录制。
-5. `octop-browser record generate-steps <id>` —— 查看语义化步骤；`record generate-skill <id>` 生成一份草稿版 **Skill**（`draft.skill.md`）。
-6. `octop-browser replay run <id>` —— 以**技能引导的智能体执行**方式回放（模型复现意图，而非脆弱的坐标/ref）。
+1. `octop-browser record daemon-start` 鈥斺€?鍚姩甯搁┗褰曞埗瀹堟姢杩涚▼銆?
+2. `octop-browser record start` 鈥斺€?寮€濮嬪綍鍒跺綋鍓嶆爣绛鹃〉銆?
+3. 姝ｅ父娴忚銆備竴灏忔娉ㄥ叆鑴氭湰浼氭崟鑾风偣鍑汇€佽緭鍏ャ€佽烦杞笌鎻愪氦锛屽苟瀵规晱鎰熷瓧娈靛仛鑴辨晱銆?
+4. `octop-browser record stop` 鈥斺€?鍋滄褰曞埗銆?
+5. `octop-browser record generate-steps <id>` 鈥斺€?鏌ョ湅璇箟鍖栨楠わ紱`record generate-skill <id>` 鐢熸垚涓€浠借崏绋跨増 **Skill**锛坄draft.skill.md`锛夈€?
+6. `octop-browser replay run <id>` 鈥斺€?浠?*鎶€鑳藉紩瀵肩殑鏅鸿兘浣撴墽琛?*鏂瑰紡鍥炴斁锛堟ā鍨嬪鐜版剰鍥撅紝鑰岄潪鑴嗗急鐨勫潗鏍?ref锛夈€?
 
-可用 `record list` / `record show <id>` / `record status` / `record doctor` 管理录制内容。
+鍙敤 `record list` / `record show <id>` / `record status` / `record doctor` 绠＄悊褰曞埗鍐呭銆?
 
-### MCP 服务
-`octop-browser` 自带一个 MCP 服务，任意支持 MCP 的 Agent 都能通过同一套工具驱动浏览器。
+### MCP 鏈嶅姟
+`octop-browser` 鑷甫涓€涓?MCP 鏈嶅姟锛屼换鎰忔敮鎸?MCP 鐨?Agent 閮借兘閫氳繃鍚屼竴濂楀伐鍏烽┍鍔ㄦ祻瑙堝櫒銆?
 
 ```bash
-python -m octop_browser.mcp_server   # 或：make mcp
+python -m octop_browser.mcp_server   # 鎴栵細make mcp
 ```
 
-它通过 stdio 提供 MCP 协议，这也是多数 Agent 客户端默认使用的传输方式。
+瀹冮€氳繃 stdio 鎻愪緵 MCP 鍗忚锛岃繖涔熸槸澶氭暟 Agent 瀹㈡埛绔粯璁や娇鐢ㄧ殑浼犺緭鏂瑰紡銆?
 
-在 MCP 侧，每个动作都是一个以其命名的独立工具 —— `browser_navigate`、`browser_click`、
-`browser_dom_tree`、`browser_close_session`、`browser_record_start`、`install_browser` ……
-而不是一个统一分发的工具。参数与 Python API 一致，因此 `browser_close_session` 同样
-接受 `kill` 来结束 Chrome 进程。
+鍦?MCP 渚э紝姣忎釜鍔ㄤ綔閮芥槸涓€涓互鍏跺懡鍚嶇殑鐙珛宸ュ叿 鈥斺€?`browser_navigate`銆乣browser_click`銆?
+`browser_dom_tree`銆乣browser_close_session`銆乣browser_record_start`銆乣install_browser` 鈥︹€?
+鑰屼笉鏄竴涓粺涓€鍒嗗彂鐨勫伐鍏枫€傚弬鏁颁笌 Python API 涓€鑷达紝鍥犳 `browser_close_session` 鍚屾牱
+鎺ュ彈 `kill` 鏉ョ粨鏉?Chrome 杩涚▼銆?
 
-### Agent 技能
-`skills/` 目录提供了开箱可用的 Skill 文件，供支持技能加载的 Agent 直接使用——
-`skills/octop-browser/SKILL.md`（英文）与 `skills/octop-browser-zh/SKILL.md`（中文）。
-它们固化了安全用法：每次 `click` 之前先跑 `dom-tree`、传 `ref` 而不是坐标、
-用命名 profile 复用登录态。`record generate-skill` 生成的草稿 Skill 也是同一格式。
+### Agent 鎶€鑳?
+`skills/` 鐩綍鎻愪緵浜嗗紑绠卞彲鐢ㄧ殑 Skill 鏂囦欢锛屼緵鏀寔鎶€鑳藉姞杞界殑 Agent 鐩存帴浣跨敤鈥斺€?
+`skills/octop-browser/SKILL.md`锛堣嫳鏂囷級涓?`skills/octop-browser-zh/SKILL.md`锛堜腑鏂囷級銆?
+瀹冧滑鍥哄寲浜嗗畨鍏ㄧ敤娉曪細姣忔 `click` 涔嬪墠鍏堣窇 `dom-tree`銆佷紶 `ref` 鑰屼笉鏄潗鏍囥€?
+鐢ㄥ懡鍚?profile 澶嶇敤鐧诲綍鎬併€俙record generate-skill` 鐢熸垚鐨勮崏绋?Skill 涔熸槸鍚屼竴鏍煎紡銆?
 
-## 🚀 快速开始
+## 馃殌 蹇€熷紑濮?
 
-### 环境要求
-- **Python 3.11+** —— 已在 3.11 / 3.12 验证。基于它构建的上层应用（如 Octop）
-  可能要求更高版本，以其自身文档为准。
-- 一个 Chromium / Chrome 二进制（由 `install-browser` 自动下载）
+### 鐜瑕佹眰
+- **Python 3.11+** 鈥斺€?宸插湪 3.11 / 3.12 楠岃瘉銆傚熀浜庡畠鏋勫缓鐨勪笂灞傚簲鐢紙濡?融智锛?
+  鍙兘瑕佹眰鏇撮珮鐗堟湰锛屼互鍏惰嚜韬枃妗ｄ负鍑嗐€?
+- 涓€涓?Chromium / Chrome 浜岃繘鍒讹紙鐢?`install-browser` 鑷姩涓嬭浇锛?
 
-### 1. 安装
+### 1. 瀹夎
 
 ```bash
 pip install octop-browser
-octop-browser install-browser    # 一次性下载 Chromium 二进制
+octop-browser install-browser    # 涓€娆℃€т笅杞?Chromium 浜岃繘鍒?
 ```
 
-### 2. 作为库使用
+### 2. 浣滀负搴撲娇鐢?
 
 ```python
 from octop_browser import BrowserSession
@@ -163,7 +163,7 @@ async with await BrowserSession.create(profile="default") as session:
     await session.click(ref="btn_1")
 ```
 
-或以无状态方式：
+鎴栦互鏃犵姸鎬佹柟寮忥細
 
 ```python
 from octop_browser import browser_tool
@@ -171,7 +171,7 @@ from octop_browser import browser_tool
 await browser_tool(action="navigate", url="https://example.com", profile="work")
 ```
 
-### 3. 作为 CLI 使用
+### 3. 浣滀负 CLI 浣跨敤
 
 ```bash
 octop-browser --help
@@ -181,120 +181,120 @@ octop-browser dom-tree --profile work
 octop-browser dom-tree --help
 ```
 
-顶层帮助会列出所有命令和常用示例。每个命令也有独立帮助页，包含录制等
-嵌套命令，例如 `octop-browser record start --help`。
+椤跺眰甯姪浼氬垪鍑烘墍鏈夊懡浠ゅ拰甯哥敤绀轰緥銆傛瘡涓懡浠や篃鏈夌嫭绔嬪府鍔╅〉锛屽寘鍚綍鍒剁瓑
+宓屽鍛戒护锛屼緥濡?`octop-browser record start --help`銆?
 
-### 4. 录制一段流程
+### 4. 褰曞埗涓€娈垫祦绋?
 
 ```bash
 octop-browser record daemon-start
 octop-browser record start
-# ... 在页面上操作 ...
+# ... 鍦ㄩ〉闈笂鎿嶄綔 ...
 octop-browser record stop
-octop-browser record generate-skill <recording_id>   # 生成一份草稿版 Skill
-octop-browser replay run <recording_id>              # 回放
+octop-browser record generate-skill <recording_id>   # 鐢熸垚涓€浠借崏绋跨増 Skill
+octop-browser replay run <recording_id>              # 鍥炴斁
 ```
 
-## 📑 目录
+## 馃搼 鐩綍
 
-- [概述](#-概述)
-- [亮点](#-亮点)
-- [核心技术](#-核心技术)
-- [功能特性](#-功能特性)
-- [快速开始](#-快速开始)
-- **参考**
-  - [CLI 参考](#-cli-参考)
+- [姒傝堪](#-姒傝堪)
+- [浜偣](#-浜偣)
+- [鏍稿績鎶€鏈痌(#-鏍稿績鎶€鏈?
+- [鍔熻兘鐗规€(#-鍔熻兘鐗规€?
+- [蹇€熷紑濮媇(#-蹇€熷紑濮?
+- **鍙傝€?*
+  - [CLI 鍙傝€僝(#-cli-鍙傝€?
   - [Python API](#-python-api)
-  - [配置](#-配置)
-  - [开发](#-开发)
-- **项目信息**
-  - [贡献](#-贡献)
-  - [相关项目](#-相关项目)
-  - [许可证](#-许可证)
+  - [閰嶇疆](#-閰嶇疆)
+  - [寮€鍙慮(#-寮€鍙?
+- **椤圭洰淇℃伅**
+  - [璐＄尞](#-璐＄尞)
+  - [鐩稿叧椤圭洰](#-鐩稿叧椤圭洰)
+  - [璁稿彲璇乚(#-璁稿彲璇?
 
-## 📖 CLI 参考
+## 馃摉 CLI 鍙傝€?
 
-使用 `octop-browser --help` 查看完整命令列表，使用
-`octop-browser <command> --help` 查看具体参数。`--version` 会打印已安装包的版本。
+浣跨敤 `octop-browser --help` 鏌ョ湅瀹屾暣鍛戒护鍒楄〃锛屼娇鐢?
+`octop-browser <command> --help` 鏌ョ湅鍏蜂綋鍙傛暟銆俙--version` 浼氭墦鍗板凡瀹夎鍖呯殑鐗堟湰銆?
 
-| 命令 | 说明 |
+| 鍛戒护 | 璇存槑 |
 |------|------|
-| `install-browser` | 下载 Chromium 二进制（一次性引导） |
-| `navigate` | 让当前标签页跳转到指定 URL |
-| `open` | 启动会话，并把一个或多个 URL 分别开成标签页 |
-| `dom-tree` | 打印多级 DOM |
-| `screenshot` | 截图 |
-| `click` / `type` / `fill` / `press` | 按 ref 交互 |
-| `wait` / `select` / `scroll` / `hover` | 页面控制 |
-| `eval-js` | 执行 JavaScript |
-| `go-back` / `go-forward` / `reload` | 历史 / 刷新 |
-| `new-tab` / `switch-tab` / `close-tab` / `list-tabs` | 标签页管理 |
-| `close-session` | 断开该 profile 的 CDP 会话。Chrome 继续运行，后续命令可重新接入；加 `--kill` 则结束进程并释放端口 |
-| `record ...` | `doctor`、`daemon-start`、`daemon-stop`、`status`、`start`、`stop`、`list`、`show`、`generate-steps`、`generate-skill` |
-| `replay run <id>` | 回放一段录制流程 |
+| `install-browser` | 涓嬭浇 Chromium 浜岃繘鍒讹紙涓€娆℃€у紩瀵硷級 |
+| `navigate` | 璁╁綋鍓嶆爣绛鹃〉璺宠浆鍒版寚瀹?URL |
+| `open` | 鍚姩浼氳瘽锛屽苟鎶婁竴涓垨澶氫釜 URL 鍒嗗埆寮€鎴愭爣绛鹃〉 |
+| `dom-tree` | 鎵撳嵃澶氱骇 DOM |
+| `screenshot` | 鎴浘 |
+| `click` / `type` / `fill` / `press` | 鎸?ref 浜や簰 |
+| `wait` / `select` / `scroll` / `hover` | 椤甸潰鎺у埗 |
+| `eval-js` | 鎵ц JavaScript |
+| `go-back` / `go-forward` / `reload` | 鍘嗗彶 / 鍒锋柊 |
+| `new-tab` / `switch-tab` / `close-tab` / `list-tabs` | 鏍囩椤电鐞?|
+| `close-session` | 鏂紑璇?profile 鐨?CDP 浼氳瘽銆侰hrome 缁х画杩愯锛屽悗缁懡浠ゅ彲閲嶆柊鎺ュ叆锛涘姞 `--kill` 鍒欑粨鏉熻繘绋嬪苟閲婃斁绔彛 |
+| `record ...` | `doctor`銆乣daemon-start`銆乣daemon-stop`銆乣status`銆乣start`銆乣stop`銆乣list`銆乣show`銆乣generate-steps`銆乣generate-skill` |
+| `replay run <id>` | 鍥炴斁涓€娈靛綍鍒舵祦绋?|
 
-### 录制与回放选项
+### 褰曞埗涓庡洖鏀鹃€夐」
 
-| 选项 | 取值 | 作用 |
+| 閫夐」 | 鍙栧€?| 浣滅敤 |
 |------|------|------|
-| `record start --privacy` | `none` · `mask-sensitive` *（默认）* · `mask-all` | 在写入磁盘前对输入值做脱敏。`mask-sensitive` 仅脱敏看起来敏感的字段（`password`、`token`、`secret`、`otp`、`jwt` 等关键词，匹配字段的 type / name / id / placeholder / label）；`mask-all` 脱敏所有输入值 |
-| `replay run --input key=value` | 可重复传入 | 在回放时为 `{{占位符}}` 步骤提供取值 |
+| `record start --privacy` | `none` 路 `mask-sensitive` *锛堥粯璁わ級* 路 `mask-all` | 鍦ㄥ啓鍏ョ鐩樺墠瀵硅緭鍏ュ€煎仛鑴辨晱銆俙mask-sensitive` 浠呰劚鏁忕湅璧锋潵鏁忔劅鐨勫瓧娈碉紙`password`銆乣token`銆乣secret`銆乣otp`銆乣jwt` 绛夊叧閿瘝锛屽尮閰嶅瓧娈电殑 type / name / id / placeholder / label锛夛紱`mask-all` 鑴辨晱鎵€鏈夎緭鍏ュ€?|
+| `replay run --input key=value` | 鍙噸澶嶄紶鍏?| 鍦ㄥ洖鏀炬椂涓?`{{鍗犱綅绗}` 姝ラ鎻愪緵鍙栧€?|
 
-被脱敏的值会以占位符 `{{sensitive_value}}` 保存，因此包含登录的录制依然可以安全回放——
-把密钥放在环境变量里，回放时再传入：
+琚劚鏁忕殑鍊间細浠ュ崰浣嶇 `{{sensitive_value}}` 淇濆瓨锛屽洜姝ゅ寘鍚櫥褰曠殑褰曞埗渚濈劧鍙互瀹夊叏鍥炴斁鈥斺€?
+鎶婂瘑閽ユ斁鍦ㄧ幆澧冨彉閲忛噷锛屽洖鏀炬椂鍐嶄紶鍏ワ細
 
 ```bash
 octop-browser replay run <recording_id> --input sensitive_value="$MY_PASSWORD"
 ```
 
-### DOM 级别
+### DOM 绾у埆
 
-`dom-tree`（以及 `dom_tree` 动作）通过 `--level` 在细节与 token 之间取舍：
+`dom-tree`锛堜互鍙?`dom_tree` 鍔ㄤ綔锛夐€氳繃 `--level` 鍦ㄧ粏鑺備笌 token 涔嬮棿鍙栬垗锛?
 
-| 级别 | 开销 | 内容 |
+| 绾у埆 | 寮€閿€ | 鍐呭 |
 |------|------|------|
-| `minimal` | ~50 tokens | 仅标题 / URL |
-| `interactive` *（默认）* | ~200–500 | 可点击 / 可输入元素，带 `ref` |
-| `full` | ~1k–3k | 完整可读页面 |
-| `structured` | 不固定 | JSON，便于程序化处理 |
+| `minimal` | ~50 tokens | 浠呮爣棰?/ URL |
+| `interactive` *锛堥粯璁わ級* | ~200鈥?00 | 鍙偣鍑?/ 鍙緭鍏ュ厓绱狅紝甯?`ref` |
+| `full` | ~1k鈥?k | 瀹屾暣鍙椤甸潰 |
+| `structured` | 涓嶅浐瀹?| JSON锛屼究浜庣▼搴忓寲澶勭悊 |
 
 ```bash
-octop-browser dom-tree --level minimal      # 低成本确认页面状态
-octop-browser dom-tree --level structured   # 供脚本消费的 JSON
+octop-browser dom-tree --level minimal      # 浣庢垚鏈‘璁ら〉闈㈢姸鎬?
+octop-browser dom-tree --level structured   # 渚涜剼鏈秷璐圭殑 JSON
 ```
 
-## 🐍 Python API
+## 馃悕 Python API
 
-### 导出符号
+### 瀵煎嚭绗﹀彿
 
-以下都可以从包根导入：`from octop_browser import ...`
+浠ヤ笅閮藉彲浠ヤ粠鍖呮牴瀵煎叆锛歚from octop_browser import ...`
 
-| 符号 | 类型 | 作用 |
+| 绗﹀彿 | 绫诲瀷 | 浣滅敤 |
 |------|------|------|
-| `BrowserSession` | 类 | 持久化 CDP 会话 —— `await BrowserSession.create(profile="work")` |
-| `browser_tool` | 异步函数 | 无状态单次动作 —— `await browser_tool(action="click", ref="btn_1")` |
-| `ToolResult` | 模型 | 所有会话方法与 `browser_tool()` 的返回值 |
-| `ActionMetrics` | 模型 | 单次动作的耗时 / token 计数 |
-| `TabInfo` | 模型 | 单个标签页：`tab_id` · `url` · `title` · `active` |
-| `OctopSettings` | 模型 | 完整配置对象 —— 通过 `BrowserSession.create(settings=...)` 传入 |
-| `settings` | 实例 | 进程级默认配置，导入时从环境变量构建 |
-| `BrowserMode` | 类型 | `Literal["auto", "headed", "headless"]` |
-| `chromium_executable` | 函数 | 返回受管 Chromium 二进制路径，不存在时为 `None` |
-| `ensure_chromium` | 函数 | 阻塞式安装 —— 二进制就绪后返回 `True` |
-| `install_chromium_stream` | 异步生成器 | 同样的安装流程，但以事件流输出，便于做进度界面 |
-| `InstallEvent` | TypedDict | 单条安装事件：`log` 日志行，或终态 `done` / `success` / `error` |
+| `BrowserSession` | 绫?| 鎸佷箙鍖?CDP 浼氳瘽 鈥斺€?`await BrowserSession.create(profile="work")` |
+| `browser_tool` | 寮傛鍑芥暟 | 鏃犵姸鎬佸崟娆″姩浣?鈥斺€?`await browser_tool(action="click", ref="btn_1")` |
+| `ToolResult` | 妯″瀷 | 鎵€鏈変細璇濇柟娉曚笌 `browser_tool()` 鐨勮繑鍥炲€?|
+| `ActionMetrics` | 妯″瀷 | 鍗曟鍔ㄤ綔鐨勮€楁椂 / token 璁℃暟 |
+| `TabInfo` | 妯″瀷 | 鍗曚釜鏍囩椤碉細`tab_id` 路 `url` 路 `title` 路 `active` |
+| `融智Settings` | 妯″瀷 | 瀹屾暣閰嶇疆瀵硅薄 鈥斺€?閫氳繃 `BrowserSession.create(settings=...)` 浼犲叆 |
+| `settings` | 瀹炰緥 | 杩涚▼绾ч粯璁ら厤缃紝瀵煎叆鏃朵粠鐜鍙橀噺鏋勫缓 |
+| `BrowserMode` | 绫诲瀷 | `Literal["auto", "headed", "headless"]` |
+| `chromium_executable` | 鍑芥暟 | 杩斿洖鍙楃 Chromium 浜岃繘鍒惰矾寰勶紝涓嶅瓨鍦ㄦ椂涓?`None` |
+| `ensure_chromium` | 鍑芥暟 | 闃诲寮忓畨瑁?鈥斺€?浜岃繘鍒跺氨缁悗杩斿洖 `True` |
+| `install_chromium_stream` | 寮傛鐢熸垚鍣?| 鍚屾牱鐨勫畨瑁呮祦绋嬶紝浣嗕互浜嬩欢娴佽緭鍑猴紝渚夸簬鍋氳繘搴︾晫闈?|
+| `InstallEvent` | TypedDict | 鍗曟潯瀹夎浜嬩欢锛歚log` 鏃ュ織琛岋紝鎴栫粓鎬?`done` / `success` / `error` |
 
-### 返回结果
+### 杩斿洖缁撴灉
 
-所有会话方法与 `browser_tool()` 调用都返回 `ToolResult`：
+鎵€鏈変細璇濇柟娉曚笌 `browser_tool()` 璋冪敤閮借繑鍥?`ToolResult`锛?
 
-| 字段 | 类型 | 说明 |
+| 瀛楁 | 绫诲瀷 | 璇存槑 |
 |------|------|------|
-| `success` | `bool` | `False` 表示动作失败 —— 需查看 `error` |
-| `content` | `str` \| `dict` | 主要载荷：DOM 文本、截图路径、JS 返回值等 |
-| `error` | `str` \| `None` | 失败原因；成功时为 `None` |
-| `metrics` | `ActionMetrics` | `action` · `duration_ms` · `dom_nodes_scanned` · `estimated_tokens` · `screenshot_size_kb` |
-| `metadata` | `dict` \| `None` | 可选旁路信息 —— 例如 `screenshot` 会在此回传页面 url / 标题 |
+| `success` | `bool` | `False` 琛ㄧず鍔ㄤ綔澶辫触 鈥斺€?闇€鏌ョ湅 `error` |
+| `content` | `str` \| `dict` | 涓昏杞借嵎锛欴OM 鏂囨湰銆佹埅鍥捐矾寰勩€丣S 杩斿洖鍊肩瓑 |
+| `error` | `str` \| `None` | 澶辫触鍘熷洜锛涙垚鍔熸椂涓?`None` |
+| `metrics` | `ActionMetrics` | `action` 路 `duration_ms` 路 `dom_nodes_scanned` 路 `estimated_tokens` 路 `screenshot_size_kb` |
+| `metadata` | `dict` \| `None` | 鍙€夋梺璺俊鎭?鈥斺€?渚嬪 `screenshot` 浼氬湪姝ゅ洖浼犻〉闈?url / 鏍囬 |
 
 ```python
 res = await session.dom_tree(level="interactive")
@@ -302,11 +302,11 @@ if res.success:
     print(res.content, res.metrics.estimated_tokens)
 ```
 
-`session.metrics_summary()` 可汇总整个会话的累计指标。
+`session.metrics_summary()` 鍙眹鎬绘暣涓細璇濈殑绱鎸囨爣銆?
 
-### 钩子（Hooks）
+### 閽╁瓙锛圚ooks锛?
 
-`BrowserSession` 混入了 `HooksMixin`，可以注册回调来观测每个动作：
+`BrowserSession` 娣峰叆浜?`HooksMixin`锛屽彲浠ユ敞鍐屽洖璋冩潵瑙傛祴姣忎釜鍔ㄤ綔锛?
 
 ```python
 @session.on("after_action")
@@ -314,77 +314,79 @@ async def log_metrics(metrics):  # metrics: ActionMetrics
     print(metrics.action, metrics.duration_ms)
 ```
 
-| 事件 | 载荷 | 触发时机 |
+| 浜嬩欢 | 杞借嵎 | 瑙﹀彂鏃舵満 |
 |------|------|----------|
-| `before_action` | `dict` —— `{"action": str, "params": dict}` | 每个动作派发之前 |
-| `after_action` | `ActionMetrics` | 动作执行成功之后 |
-| `action_error` | `ToolResult` | 动作返回 `success=False` 之后 |
-| `page_navigated` | —— | 预留：`on()` 接受该事件，但目前尚未触发 |
+| `before_action` | `dict` 鈥斺€?`{"action": str, "params": dict}` | 姣忎釜鍔ㄤ綔娲惧彂涔嬪墠 |
+| `after_action` | `ActionMetrics` | 鍔ㄤ綔鎵ц鎴愬姛涔嬪悗 |
+| `action_error` | `ToolResult` | 鍔ㄤ綔杩斿洖 `success=False` 涔嬪悗 |
+| `page_navigated` | 鈥斺€?| 棰勭暀锛歚on()` 鎺ュ彈璇ヤ簨浠讹紝浣嗙洰鍓嶅皻鏈Е鍙?|
 
-回调可以是同步或异步函数；钩子内部抛出的异常会被记录日志，不会打断动作本身。
+鍥炶皟鍙互鏄悓姝ユ垨寮傛鍑芥暟锛涢挬瀛愬唴閮ㄦ姏鍑虹殑寮傚父浼氳璁板綍鏃ュ織锛屼笉浼氭墦鏂姩浣滄湰韬€?
 
-## ⚙️ 配置
+## 鈿欙笍 閰嶇疆
 
-所有配置项都在导入时从环境变量读取。你也可以显式构造 `OctopSettings`
-并传给 `BrowserSession.create()`：
+鎵€鏈夐厤缃」閮藉湪瀵煎叆鏃朵粠鐜鍙橀噺璇诲彇銆備綘涔熷彲浠ユ樉寮忔瀯閫?`融智Settings`
+骞朵紶缁?`BrowserSession.create()`锛?
 
 ```python
-from octop_browser import BrowserSession, OctopSettings
+from octop_browser import BrowserSession, 融智Settings
 
-settings = OctopSettings(cdp_port_start=9300, cdp_timeout=60.0)
+settings = 融智Settings(cdp_port_start=9300, cdp_timeout=60.0)
 session = await BrowserSession.create(profile="work", settings=settings)
 ```
 
-| 变量 | 默认值 | 作用 |
+| 鍙橀噺 | 榛樿鍊?| 浣滅敤 |
 |------|--------|------|
-| `BROWSER_USE_MODE` | `auto` | 启动模式：`auto` / `headed` / `headless`（auto 在 macOS/Windows 或设置了 `DISPLAY` 时使用有头模式） |
-| `BROWSER_USE_CDP_WS_URL` | *（未设置）* | 直接连接已有的 Chrome DevTools WebSocket URL —— 用于远程 / Docker 中的 Chrome，跳过本地启动器 |
-| `BROWSER_USE_CHROME_BIN` | 自动探测 | Chrome / Chromium 可执行文件的绝对路径 |
-| `BROWSER_USE_PROFILES_DIR` | `~/.octop-browser/profiles` | Chrome user-data-dir 的根目录 |
-| `BROWSER_USE_SCREENSHOTS_DIR` | `~/.octop-browser/screenshots` | `screenshot` 动作写入 PNG 的目录 |
-| `BROWSER_USE_CDP_HOST` | `localhost` | 提供 CDP 端点的主机 |
-| `BROWSER_USE_CDP_PORT_START` | `9222` | 分配给 profile 的起始 CDP 调试端口 |
-| `BROWSER_USE_CDP_TIMEOUT` | `30.0` | 等待 CDP 命令响应的秒数 |
-| `BROWSER_USE_VIEWPORT_WIDTH` | `1440` | 视口宽度（CSS 像素） |
-| `BROWSER_USE_VIEWPORT_HEIGHT` | `900` | 视口高度（CSS 像素） |
-| `BROWSER_USE_IDLE_TIMEOUT_MINUTES` | `0`（关闭） | 本地托管的 Chrome 在无真实 CDP 活动 N 分钟后自动关闭 |
-| `BROWSER_USE_LAUNCH_RETRIES` | `20` | 启动后轮询 Chrome 的次数 |
-| `BROWSER_USE_LAUNCH_DELAY` | `0.25` | 每次启动轮询的间隔秒数 |
-| `BROWSER_USE_CDP_MAX_MESSAGE_SIZE` | `33554432`（32 MiB） | CDP WebSocket 单帧上限；`0` 表示不限制（超大页面截图时可调高） |
-| `BROWSER_USE_NO_SANDBOX` | 自动探测 | 强制开启（`1`）或禁用（`0`）`--no-sandbox`。未设置时，仅在内核禁止非特权用户命名空间（容器中常见）时自动添加 |
-| `BROWSER_USE_DISABLE_GPU` | 自动（无头时开启） | 强制开启（`1`）/ 禁用（`0`）`--disable-gpu`。默认无头模式开启，有头模式关闭 |
-| `BROWSER_USE_DISABLE_DEV_SHM_USAGE` | 自动（Linux 开启） | 强制开启（`1`）/ 禁用（`0`）`--disable-dev-shm-usage`。默认在 Linux 开启——Docker 默认的 64 MiB `/dev/shm` 对 Chrome 来说太小 |
+| `BROWSER_USE_MODE` | `auto` | 鍚姩妯″紡锛歚auto` / `headed` / `headless`锛坅uto 鍦?macOS/Windows 鎴栬缃簡 `DISPLAY` 鏃朵娇鐢ㄦ湁澶存ā寮忥級 |
+| `BROWSER_USE_CDP_WS_URL` | *锛堟湭璁剧疆锛? | 鐩存帴杩炴帴宸叉湁鐨?Chrome DevTools WebSocket URL 鈥斺€?鐢ㄤ簬杩滅▼ / Docker 涓殑 Chrome锛岃烦杩囨湰鍦板惎鍔ㄥ櫒 |
+| `BROWSER_USE_CHROME_BIN` | 鑷姩鎺㈡祴 | Chrome / Chromium 鍙墽琛屾枃浠剁殑缁濆璺緞 |
+| `BROWSER_USE_PROFILES_DIR` | `~/.octop-browser/profiles` | Chrome user-data-dir 鐨勬牴鐩綍 |
+| `BROWSER_USE_SCREENSHOTS_DIR` | `~/.octop-browser/screenshots` | `screenshot` 鍔ㄤ綔鍐欏叆 PNG 鐨勭洰褰?|
+| `BROWSER_USE_CDP_HOST` | `localhost` | 鎻愪緵 CDP 绔偣鐨勪富鏈?|
+| `BROWSER_USE_CDP_PORT_START` | `9222` | 鍒嗛厤缁?profile 鐨勮捣濮?CDP 璋冭瘯绔彛 |
+| `BROWSER_USE_CDP_TIMEOUT` | `30.0` | 绛夊緟 CDP 鍛戒护鍝嶅簲鐨勭鏁?|
+| `BROWSER_USE_VIEWPORT_WIDTH` | `1440` | 瑙嗗彛瀹藉害锛圕SS 鍍忕礌锛?|
+| `BROWSER_USE_VIEWPORT_HEIGHT` | `900` | 瑙嗗彛楂樺害锛圕SS 鍍忕礌锛?|
+| `BROWSER_USE_IDLE_TIMEOUT_MINUTES` | `0`锛堝叧闂級 | 鏈湴鎵樼鐨?Chrome 鍦ㄦ棤鐪熷疄 CDP 娲诲姩 N 鍒嗛挓鍚庤嚜鍔ㄥ叧闂?|
+| `BROWSER_USE_LAUNCH_RETRIES` | `20` | 鍚姩鍚庤疆璇?Chrome 鐨勬鏁?|
+| `BROWSER_USE_LAUNCH_DELAY` | `0.25` | 姣忔鍚姩杞鐨勯棿闅旂鏁?|
+| `BROWSER_USE_CDP_MAX_MESSAGE_SIZE` | `33554432`锛?2 MiB锛?| CDP WebSocket 鍗曞抚涓婇檺锛沗0` 琛ㄧず涓嶉檺鍒讹紙瓒呭ぇ椤甸潰鎴浘鏃跺彲璋冮珮锛?|
+| `BROWSER_USE_NO_SANDBOX` | 鑷姩鎺㈡祴 | 寮哄埗寮€鍚紙`1`锛夋垨绂佺敤锛坄0`锛塦--no-sandbox`銆傛湭璁剧疆鏃讹紝浠呭湪鍐呮牳绂佹闈炵壒鏉冪敤鎴峰懡鍚嶇┖闂达紙瀹瑰櫒涓父瑙侊級鏃惰嚜鍔ㄦ坊鍔?|
+| `BROWSER_USE_DISABLE_GPU` | 鑷姩锛堟棤澶存椂寮€鍚級 | 寮哄埗寮€鍚紙`1`锛? 绂佺敤锛坄0`锛塦--disable-gpu`銆傞粯璁ゆ棤澶存ā寮忓紑鍚紝鏈夊ご妯″紡鍏抽棴 |
+| `BROWSER_USE_DISABLE_DEV_SHM_USAGE` | 鑷姩锛圠inux 寮€鍚級 | 寮哄埗寮€鍚紙`1`锛? 绂佺敤锛坄0`锛塦--disable-dev-shm-usage`銆傞粯璁ゅ湪 Linux 寮€鍚€斺€擠ocker 榛樿鐨?64 MiB `/dev/shm` 瀵?Chrome 鏉ヨ澶皬 |
 
-## 🛠️ 开发
+## 馃洜锔?寮€鍙?
 
-**环境要求：** Python 3.11+、[uv](https://docs.astral.sh/uv/)
+**鐜瑕佹眰锛?* Python 3.11+銆乕uv](https://docs.astral.sh/uv/)
 
 ```bash
-make install          # uv sync --extra dev（无 uv 时回退到 pip install -e ".[dev]"）
-make all              # 格式化 + 静态检查 + 类型检查 + 测试
+make install          # uv sync --extra dev锛堟棤 uv 鏃跺洖閫€鍒?pip install -e ".[dev]"锛?
+make all              # 鏍煎紡鍖?+ 闈欐€佹鏌?+ 绫诲瀷妫€鏌?+ 娴嬭瘯
 ```
 
-## 🤝 贡献
+## 馃 璐＄尞
 
-1. Fork 本仓库
-2. 创建特性分支（`git checkout -b feature/amazing-feature`）
-3. 提交前运行 `make all`
-4. 向 `develop` 发起 Pull Request
+1. Fork 鏈粨搴?
+2. 鍒涘缓鐗规€у垎鏀紙`git checkout -b feature/amazing-feature`锛?
+3. 鎻愪氦鍓嶈繍琛?`make all`
+4. 鍚?`develop` 鍙戣捣 Pull Request
 
-分支、PR 与发版流程见 [CONTRIBUTING.md](CONTRIBUTING.md)（`release/*` → `main` 合并后自动发布到 PyPI）。
+鍒嗘敮銆丳R 涓庡彂鐗堟祦绋嬭 [CONTRIBUTING.md](CONTRIBUTING.md)锛坄release/*` 鈫?`main` 鍚堝苟鍚庤嚜鍔ㄥ彂甯冨埌 PyPI锛夈€?
 
-发现安全漏洞？请按 [SECURITY.md](SECURITY.md) 中的私密披露流程反馈，不要直接开公开 issue。
-各版本的变更说明见 [CHANGELOG.md](CHANGELOG.md)。
+鍙戠幇瀹夊叏婕忔礊锛熻鎸?[SECURITY.md](SECURITY.md) 涓殑绉佸瘑鎶湶娴佺▼鍙嶉锛屼笉瑕佺洿鎺ュ紑鍏紑 issue銆?
+鍚勭増鏈殑鍙樻洿璇存槑瑙?[CHANGELOG.md](CHANGELOG.md)銆?
 
-## 🔗 相关项目
+## 馃敆 鐩稿叧椤圭洰
 
-| 项目 | 说明 |
+| 椤圭洰 | 璇存槑 |
 |------|------|
-| [harness-agent](https://github.com/TencentCloud/harness-agent) | 驱动浏览器工具的 Agent 运行时 |
-| [harness-memory](https://github.com/TencentCloud/harness-memory) | 面向浏览器 Agent 的记忆系统 |
-| [harness-gateway](https://github.com/TencentCloud/harness-gateway) | 多平台 IM 通道桥接 |
-| [Octop](https://github.com/TencentCloud/Octop) | 组合 Harness 技术栈的自托管助手 |
+| [harness-agent](https://github.com/融智/harness-agent) | 椹卞姩娴忚鍣ㄥ伐鍏风殑 Agent 杩愯鏃?|
+| [harness-memory](https://github.com/融智/harness-memory) | 闈㈠悜娴忚鍣?Agent 鐨勮蹇嗙郴缁?|
+| [harness-gateway](https://github.com/融智/harness-gateway) | 澶氬钩鍙?IM 閫氶亾妗ユ帴 |
+| [融智](https://github.com/融智/融智) | 缁勫悎 Harness 鎶€鏈爤鐨勮嚜鎵樼鍔╂墜 |
 
-## 📄 许可证
+## 馃搫 璁稿彲璇?
 
-本项目基于 [MIT 许可证](LICENSE) 开源。
+鏈」鐩熀浜?[MIT 璁稿彲璇乚(LICENSE) 寮€婧愩€?
+
+

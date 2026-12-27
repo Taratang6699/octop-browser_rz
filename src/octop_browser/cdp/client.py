@@ -38,7 +38,7 @@ class CDPClient:
 
         client = CDPClient()
         await client.connect("ws://localhost:9222/devtools/page/ABC")
-        result = await client.send("Page.navigate", {"url": "https://example.com"})
+        result = await client.send("Page.navigate", {"url": "https://www.baidu.com"})
         await client.close()
     """
 

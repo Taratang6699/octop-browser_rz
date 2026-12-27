@@ -1,4 +1,4 @@
-"""BrowserSession: the primary user-facing API."""
+﻿"""BrowserSession: the primary user-facing API."""
 
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ class _InternalCDPSession:
         await self._client.enable_domain("DOM")
         await self._client.enable_domain("Runtime")
         await self._attach_v2_hooks()
-        # Note: the "Input" domain has no .enable method in CDP — input events
+        # Note: the "Input" domain has no .enable method in CDP 鈥?input events
         # are dispatched directly via Input.dispatch* commands without enabling.
         await self._apply_viewport()
         self._connected = True
@@ -119,9 +119,9 @@ class _InternalCDPSession:
         """Pin the page viewport to the configured CSS-pixel dimensions.
 
         Without this, a freshly-launched Chromium uses an unpredictable
-        default viewport (often ~800×600 in headless mode), so screenshots
+        default viewport (often ~800脳600 in headless mode), so screenshots
         come back tiny. ``Emulation.setDeviceMetricsOverride`` fixes the
-        viewport without resizing the window — the same approach finnie's
+        viewport without resizing the window 鈥?the same approach finnie's
         screencast uses for its remote-browser stream.
         """
         width = max(int(self._cfg.viewport_width), 1)
@@ -251,7 +251,7 @@ class BrowserSession(HooksMixin):
     Usage::
 
         async with await BrowserSession.create(profile="work") as sess:
-            await sess.navigate("https://github.com")
+            await sess.navigate("https://www.baidu.com")
             tree = await sess.dom_tree(level="interactive")
             await sess.click(ref="btn_1")
     """
@@ -280,7 +280,7 @@ class BrowserSession(HooksMixin):
         """Create a new BrowserSession, launching or re-attaching Chrome.
 
         Args:
-            profile: Profile name — maps to a Chrome user-data-dir for login
+            profile: Profile name 鈥?maps to a Chrome user-data-dir for login
                 persistence.
             headless: Legacy override. ``True``/``False`` forces a specific
                 launch mode regardless of ``mode``/settings. Prefer ``mode``.
@@ -1138,7 +1138,7 @@ class BrowserSession(HooksMixin):
             ]
             content = (
                 "\n".join(
-                    f"[{t.tab_id}] {t.title or '(no title)'} — {t.url}" for t in tabs
+                    f"[{t.tab_id}] {t.title or '(no title)'} 鈥?{t.url}" for t in tabs
                 )
                 or "(no open tabs)"
             )
@@ -1210,3 +1210,4 @@ class BrowserSession(HooksMixin):
             await self._fire("action_error", result)
         else:
             await self._fire("after_action", result.metrics)
+
